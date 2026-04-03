@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Learn Center — Excellence in Education</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --navy: #0b1f4b;
+      --navy-mid: #152d6e;
+      --gold: #c9a84c;
+      --gold-lt: #e8c97a;
+      --cream: #f9f6ef;
+      --cream-dark: #f0ead8;
+      --text: #1a1a2e;
+      --text-muted: #6b7280;
+      --white: #ffffff;
+      --teal: #0d9488;
+      --shadow-sm: 0 2px 12px rgba(11, 31, 75, 0.08);
+      --shadow-md: 0 8px 32px rgba(11, 31, 75, 0.12);
+      --shadow-lg: 0 20px 60px rgba(11, 31, 75, 0.18);
+      --radius: 16px;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--cream);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold);
+      border-radius: 3px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-pad {
+      padding: 100px 0;
+    }
+
+    /* PRELOADER */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: var(--navy);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .pl-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: var(--white);
+      letter-spacing: 2px;
+      opacity: 0;
+      animation: plFade 0.8s 0.3s forwards;
+    }
+
+    .pl-logo span {
+      color: var(--gold);
+    }
+
+    .pl-bar {
+      width: 200px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 2px;
+      overflow: hidden;
+      opacity: 0;
+      animation: plFade 0.8s 0.5s forwards;
+    }
+
+    .pl-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+      border-radius: 2px;
+      animation: barFill 2s 0.6s var(--ease) forwards;
+      width: 0;
+    }
+
+    @keyframes plFade {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes barFill {
+      to {
+        width: 100%;
+      }
+    }
+
+    /* CURSOR */
+    .cursor {
+      width: 10px;
+      height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+    }
+
+    .cursor-ring {
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9997;
+      transform: translate(-50%, -50%);
+      transition: all 0.18s var(--ease);
+      opacity: 0.55;
+    }
+
+    @media(pointer:coarse) {
+
+      .cursor,
+      .cursor-ring {
+        display: none;
+      }
+    }
+
+    /* HEADER */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      transition: all 0.4s var(--ease);
+    }
+
+    header.scrolled {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 rgba(11, 31, 75, 0.07), var(--shadow-sm);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      transition: padding 0.4s var(--ease);
+    }
+
+    header.scrolled nav {
+      padding: 14px 0;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 1px;
+      transition: color 0.4s;
+      position: relative;
+      z-index: 1001;
+    }
+
+    header.scrolled .logo {
+      color: var(--navy);
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.82);
+      letter-spacing: 0.4px;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    header.scrolled .nav-links a {
+      color: var(--text-muted);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--gold);
+      transition: width 0.3s var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    header.scrolled .nav-links a:hover {
+      color: var(--navy);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: var(--gold) !important;
+      color: var(--navy) !important;
+      padding: 9px 22px !important;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      font-size: 0.85rem !important;
+      transition: all 0.3s var(--ease) !important;
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--navy) !important;
+      color: var(--white) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(201, 168, 76, 0.35) !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      position: relative;
+      z-index: 1001;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all 0.3s var(--ease);
+    }
+
+    header.scrolled .menu-toggle span {
+      background: var(--navy);
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* HERO */
+    #home {
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(11, 31, 75, 0.93) 0%, rgba(21, 45, 110, 0.88) 60%, rgba(13, 148, 136, 0.22) 100%),
+        url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .hero-circle {
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 500px;
+      height: 500px;
+      border: 1px solid rgba(201, 168, 76, 0.12);
+      border-radius: 50%;
+      animation: slowSpin 35s linear infinite;
+      pointer-events: none;
+    }
+
+    .hero-circle::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 40px;
+      right: 40px;
+      bottom: 40px;
+      border: 1px solid rgba(201, 168, 76, 0.07);
+      border-radius: 50%;
+    }
+
+    @keyframes slowSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .hero-dot {
+      position: absolute;
+      bottom: 80px;
+      left: 5%;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(13, 148, 136, 0.1);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      padding: 110px 0 80px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(201, 168, 76, 0.12);
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      color: var(--gold-lt);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 50px;
+      margin-bottom: 30px;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: up 0.9s 2.1s var(--ease) forwards;
+    }
+
+    .hero-badge i {
+      color: var(--gold);
+      font-size: 0.55rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: -1px;
+      max-width: 680px;
+      margin-bottom: 22px;
+      opacity: 0;
+      transform: translateY(28px);
+      animation: up 0.9s 2.3s var(--ease) forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.68);
+      max-width: 500px;
+      line-height: 1.85;
+      font-weight: 300;
+      margin-bottom: 44px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: up 0.9s 2.5s var(--ease) forwards;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: up 0.9s 2.7s var(--ease) forwards;
+    }
+
+    @keyframes up {
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 14px 32px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.35s var(--ease);
+      border: none;
+    }
+
+    .btn-gold:hover {
+      background: var(--white);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(201, 168, 76, 0.4);
+    }
+
+    .btn-gold i {
+      transition: transform 0.3s;
+    }
+
+    .btn-gold:hover i {
+      transform: translateX(4px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--white);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 13px 28px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      cursor: pointer;
+      transition: all 0.35s var(--ease);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.65);
+      transform: translateY(-3px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 50px;
+      margin-top: 68px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      opacity: 0;
+      animation: up 0.9s 2.9s var(--ease) forwards;
+    }
+
+    .hstat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .hstat-lbl {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: up 1s 3.2s var(--ease) forwards;
+    }
+
+    .scroll-cue span {
+      font-size: 0.68rem;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1.5px;
+      height: 42px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: 0;
+      width: 100%;
+      height: 40%;
+      background: var(--gold);
+      animation: lineDrop 2s ease-in-out infinite;
+    }
+
+    @keyframes lineDrop {
+      0% {
+        top: -40%
+      }
+
+      100% {
+        top: 140%
+      }
+    }
+
+    /* LABELS & TITLES */
+    .s-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .s-title {
+      font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .s-title em {
+      font-style: italic;
+      color: var(--teal);
+    }
+
+    .s-desc {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+      max-width: 560px;
+    }
+
+    .s-line {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+      border-radius: 2px;
+      margin-top: 20px;
+    }
+
+    .tc {
+      text-align: center;
+    }
+
+    .tc .s-desc {
+      margin: 0 auto;
+    }
+
+    .tc .s-line {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* REVEAL ANIMATION */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(38px);
+      transition: opacity 0.72s var(--ease), transform 0.72s var(--ease);
+    }
+
+    [data-reveal="left"] {
+      transform: translateX(-38px);
+    }
+
+    [data-reveal="right"] {
+      transform: translateX(38px);
+    }
+
+    [data-reveal="scale"] {
+      transform: scale(0.94);
+    }
+
+    [data-reveal].in {
+      opacity: 1;
+      transform: none;
+    }
+
+    [data-d="1"] {
+      transition-delay: .1s
+    }
+
+    [data-d="2"] {
+      transition-delay: .2s
+    }
+
+    [data-d="3"] {
+      transition-delay: .3s
+    }
+
+    [data-d="4"] {
+      transition-delay: .4s
+    }
+
+    [data-d="5"] {
+      transition-delay: .5s
+    }
+
+    [data-d="6"] {
+      transition-delay: .6s
+    }
+
+    /* ABOUT */
+    #about {
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #about::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      left: -80px;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(201, 168, 76, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .img-wrap {
+      position: relative;
+    }
+
+    .img-box {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: linear-gradient(145deg, var(--navy) 0%, var(--navy-mid) 100%);
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.55;
+    }
+
+    .img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 31, 75, 0.75) 0%, transparent 55%);
+    }
+
+    .img-badge {
+      position: absolute;
+      bottom: -22px;
+      right: -22px;
+      background: var(--gold);
+      color: var(--navy);
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      border: 4px solid var(--white);
+    }
+
+    .img-badge strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      line-height: 1;
+      display: block;
+    }
+
+    .img-badge span {
+      font-size: 0.6rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+    }
+
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 34px;
+    }
+
+    .f-card {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 20px 22px;
+      background: var(--cream);
+      border-radius: 14px;
+      border-left: 3px solid transparent;
+      transition: all 0.35s var(--ease);
+    }
+
+    .f-card:hover {
+      background: var(--cream-dark);
+      border-left-color: var(--gold);
+      transform: translateX(6px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .f-icon {
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    .f-card h4 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .f-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* STATS BANNER */
+    #stats {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      padding: 65px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #stats::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 55px 55px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: relative;
+    }
+
+    .stat-bl {
+      text-align: center;
+      padding: 28px 16px;
+      position: relative;
+    }
+
+    .stat-bl:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-bl .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 9px;
+    }
+
+    .stat-bl .lbl {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .counter {
+      display: inline-block;
+    }
+
+    /* COURSES */
+    #courses {
+      background: var(--cream);
+      position: relative;
+    }
+
+    #courses::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.055) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .courses-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+      gap: 28px;
+    }
+
+    .c-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .c-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 34px 30px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s var(--ease);
+      border: 1px solid rgba(11, 31, 75, 0.055);
+    }
+
+    .c-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--navy), var(--teal));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s var(--ease);
+    }
+
+    .c-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .c-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .c-num {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      color: rgba(11, 31, 75, 0.04);
+      font-weight: 700;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .c-icon {
+      width: 55px;
+      height: 55px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.35rem;
+      margin-bottom: 22px;
+      transition: all 0.35s var(--ease);
+    }
+
+    .c-card:hover .c-icon {
+      background: linear-gradient(135deg, var(--teal), #0a7a71);
+      transform: rotate(-6deg) scale(1.08);
+    }
+
+    .c-card h3 {
+      font-size: 1.18rem;
+      color: var(--navy);
+      margin-bottom: 11px;
+    }
+
+    .c-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.72;
+    }
+
+    .c-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 18px;
+      padding: 5px 13px;
+      background: rgba(201, 168, 76, 0.1);
+      color: var(--navy);
+      font-size: 0.73rem;
+      font-weight: 600;
+      border-radius: 50px;
+      letter-spacing: 0.4px;
+    }
+
+    .c-tag i {
+      color: var(--gold);
+      font-size: 0.6rem;
+    }
+
+    .c-card.featured {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 36px;
+      align-items: center;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    }
+
+    .c-card.featured .c-num {
+      color: rgba(255, 255, 255, 0.04);
+      font-size: 5rem;
+    }
+
+    .c-card.featured h3 {
+      color: var(--white);
+      font-size: 1.45rem;
+    }
+
+    .c-card.featured p {
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .c-card.featured .c-tag {
+      background: rgba(201, 168, 76, 0.18);
+      color: var(--gold-lt);
+    }
+
+    .c-card.featured .c-icon {
+      background: rgba(201, 168, 76, 0.18);
+      width: 70px;
+      height: 70px;
+      border-radius: 18px;
+      font-size: 1.75rem;
+    }
+
+    .feat-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      color: var(--gold);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      transition: gap 0.3s;
+    }
+
+    .feat-link:hover {
+      gap: 14px;
+    }
+
+    /* TESTIMONIALS */
+    #testimonials {
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .t-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 54px;
+    }
+
+    .t-card {
+      background: var(--cream);
+      border-radius: 20px;
+      padding: 30px 26px;
+      position: relative;
+      transition: all 0.4s var(--ease);
+    }
+
+    .t-card:hover {
+      background: var(--navy);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .t-card::before {
+      content: '\201C';
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      color: var(--gold);
+      opacity: 0.13;
+      position: absolute;
+      top: 8px;
+      left: 18px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .t-card:hover::before {
+      opacity: 0.07;
+    }
+
+    .t-stars {
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+
+    .t-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.82;
+      margin-bottom: 22px;
+      font-style: italic;
+    }
+
+    .t-card:hover .t-text {
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .t-author {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .t-av {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .t-card:hover .t-av {
+      background: rgba(201, 168, 76, 0.18);
+    }
+
+    .t-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .t-role {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .t-card:hover .t-name {
+      color: var(--white);
+    }
+
+    .t-card:hover .t-role {
+      color: rgba(255, 255, 255, 0.48);
+    }
+
+    /* CONTACT */
+    #contact {
+      background: linear-gradient(160deg, var(--navy) 0%, #0d2057 50%, #0b3d54 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #contact::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      border: 1px solid rgba(201, 168, 76, 0.07);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    #contact::after {
+      content: '';
+      position: absolute;
+      bottom: -150px;
+      left: -150px;
+      width: 450px;
+      height: 450px;
+      border: 1px solid rgba(13, 148, 136, 0.08);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 70px;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .c-info .s-label {
+      color: var(--gold-lt);
+    }
+
+    .c-info .s-title {
+      color: var(--white);
+    }
+
+    .c-info .s-desc {
+      color: rgba(255, 255, 255, 0.58);
+      margin-bottom: 38px;
+    }
+
+    .c-info .s-line {
+      background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+    }
+
+    .c-items {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .c-item {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      padding: 18px 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      transition: all 0.35s var(--ease);
+    }
+
+    .c-item:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(201, 168, 76, 0.28);
+      transform: translateX(6px);
+    }
+
+    .c-item-icon {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+
+    .c-item-lbl {
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      margin-bottom: 3px;
+    }
+
+    .c-item-val {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.6;
+    }
+
+    .c-item-val a {
+      color: inherit;
+      transition: color 0.3s;
+    }
+
+    .c-item-val a:hover {
+      color: var(--gold-lt);
+    }
+
+    .eq-panel {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 42px 38px;
+    }
+
+    .eq-panel h3 {
+      color: var(--white);
+      font-size: 1.5rem;
+      margin-bottom: 7px;
+    }
+
+    .eq-sub {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.45);
+      margin-bottom: 30px;
+    }
+
+    .form-f {
+      margin-bottom: 16px;
+    }
+
+    .form-f label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .form-f input,
+    .form-f textarea,
+    .form-f select {
+      width: 100%;
+      padding: 13px 16px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      transition: all 0.3s var(--ease);
+      outline: none;
+    }
+
+    .form-f input::placeholder,
+    .form-f textarea::placeholder {
+      color: rgba(255, 255, 255, 0.22);
+    }
+
+    .form-f input:focus,
+    .form-f textarea:focus,
+    .form-f select:focus {
+      border-color: var(--gold);
+      background: rgba(255, 255, 255, 0.09);
+      box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+    }
+
+    .form-f select {
+      cursor: pointer;
+    }
+
+    .form-f select option {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .form-f textarea {
+      height: 96px;
+      resize: vertical;
+    }
+
+    .form-row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .btn-sub {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.35s var(--ease);
+      margin-top: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .btn-sub:hover {
+      background: var(--white);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(201, 168, 76, 0.35);
+    }
+
+    .btn-sub i {
+      transition: transform 0.3s;
+    }
+
+    .btn-sub:hover i {
+      transform: translateX(4px);
+    }
+
+    .wa-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 14px 18px;
+      background: rgba(37, 211, 102, 0.07);
+      border: 1px solid rgba(37, 211, 102, 0.18);
+      border-radius: 12px;
+      transition: all 0.3s var(--ease);
+    }
+
+    .wa-bar:hover {
+      background: rgba(37, 211, 102, 0.14);
+      border-color: rgba(37, 211, 102, 0.38);
+      transform: translateY(-2px);
+    }
+
+    .wa-bar i {
+      color: #25d366;
+      font-size: 1.3rem;
+    }
+
+    .wa-bar-txt {
+      flex: 1;
+    }
+
+    .wa-bar-txt strong {
+      display: block;
+      color: #fff;
+      font-size: 0.86rem;
+    }
+
+    .wa-bar-txt small {
+      color: rgba(255, 255, 255, 0.42);
+      font-size: 0.73rem;
+    }
+
+    .wa-bar-arr {
+      color: rgba(255, 255, 255, 0.28);
+      font-size: 0.73rem;
+    }
+
+    /* MAP */
+    #map {
+      height: 400px;
+      position: relative;
+    }
+
+    #map iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(25%) contrast(1.06);
+    }
+
+    .map-pin {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 13px 17px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      gap: 11px;
+      align-items: center;
+    }
+
+    .map-pin i {
+      color: var(--gold);
+      font-size: 1.35rem;
+    }
+
+    .map-pin strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.87rem;
+    }
+
+    .map-pin small {
+      color: var(--text-muted);
+      font-size: 0.73rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy);
+      padding: 60px 0 28px;
+    }
+
+    .f-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 56px;
+      margin-bottom: 48px;
+    }
+
+    .f-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.58rem;
+      color: var(--white);
+      font-weight: 700;
+      margin-bottom: 13px;
+    }
+
+    .f-logo span {
+      color: var(--gold);
+    }
+
+    .f-desc {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.42);
+      line-height: 1.82;
+      margin-bottom: 22px;
+    }
+
+    .f-socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .soc {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.48);
+      font-size: 0.88rem;
+      transition: all 0.3s var(--ease);
+    }
+
+    .soc:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy);
+      transform: translateY(-3px);
+    }
+
+    .f-heading {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .f-links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .f-links a {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.42);
+      transition: color 0.3s;
+    }
+
+    .f-links a:hover {
+      color: var(--gold-lt);
+    }
+
+    .f-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .f-contacts li {
+      display: flex;
+      gap: 9px;
+      font-size: 0.83rem;
+      color: rgba(255, 255, 255, 0.42);
+      align-items: flex-start;
+    }
+
+    .f-contacts i {
+      color: var(--gold);
+      margin-top: 2px;
+      font-size: 0.78rem;
+    }
+
+    .f-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .f-bottom p {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.28);
+    }
+
+    .f-bottom a {
+      color: var(--gold);
+      font-size: 0.8rem;
+    }
+
+    /* FLOATS */
+    .wa-float {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 900;
+      width: 56px;
+      height: 56px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.65rem;
+      box-shadow: 0 6px 24px rgba(37, 211, 102, 0.42);
+      transition: all 0.35s var(--ease);
+      animation: waPulse 3s ease-in-out infinite;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.12) translateY(-3px);
+      box-shadow: 0 12px 36px rgba(37, 211, 102, 0.52);
+    }
+
+    @keyframes waPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 6px 24px rgba(37, 211, 102, 0.42), 0 0 0 0 rgba(37, 211, 102, 0.3)
+      }
+
+      50% {
+        box-shadow: 0 6px 24px rgba(37, 211, 102, 0.42), 0 0 0 12px rgba(37, 211, 102, 0)
+      }
+    }
+
+    .back-top {
+      position: fixed;
+      bottom: 100px;
+      right: 32px;
+      z-index: 900;
+      width: 42px;
+      height: 42px;
+      background: rgba(11, 31, 75, 0.82);
+      border: 1px solid rgba(201, 168, 76, 0.28);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.35s var(--ease);
+      opacity: 0;
+      visibility: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .back-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-top:hover {
+      background: var(--gold);
+      color: var(--navy);
+      transform: translateY(-3px);
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:1024px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .img-wrap {
+        max-width: 460px;
+        margin: 0 auto;
+      }
+
+      .c-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .c-card.featured {
+        grid-column: span 2;
+      }
+
+      .t-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .f-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width:768px) {
+      .section-pad {
+        padding: 68px 0;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        inset: 0;
+        background: var(--navy);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 28px;
+        transform: translateX(100%);
+        transition: transform 0.4s var(--ease);
+      }
+
+      .nav-links.active {
+        transform: translateX(0);
+      }
+
+      .nav-links a {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.8) !important;
+      }
+
+      .nav-links a::after {
+        display: none;
+      }
+
+      .nav-cta {
+        padding: 11px 28px !important;
+        font-size: 0.95rem !important;
+      }
+
+      .hero-title {
+        font-size: 2.4rem;
+      }
+
+      .hero-stats {
+        gap: 26px;
+        flex-wrap: wrap;
+      }
+
+      .hstat-num {
+        font-size: 1.9rem;
+      }
+
+      .c-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .c-card.featured {
+        grid-column: span 1;
+        grid-template-columns: 1fr;
+      }
+
+      .t-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat-bl:nth-child(2)::after {
+        display: none;
+      }
+
+      .form-row2 {
+        grid-template-columns: 1fr;
+      }
+
+      .f-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .f-bottom {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+
+      .courses-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media(max-width:480px) {
+      .hero-stats {
+        display: none;
+      }
+
+      .eq-panel {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="pl-logo">Smart <span>Learn</span></div>
+    <div class="pl-bar">
+      <div class="pl-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cring"></div>
+
+  <!-- BACK TO TOP -->
+  <button class="back-top" id="btt" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- ========== HEADER ========== -->
+  <header id="hdr">
+    <div class="container">
+      <nav>
+        <div class="logo">Smart <span>Learn</span></div>
+        <div class="menu-toggle" id="mToggle"><span></span><span></span><span></span></div>
+        <ul class="nav-links" id="nLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="https://wa.me/9989831499?text=Hello%2C%20I%20want%20to%20Join%20your%20Tuition%20Center"
+              class="nav-cta" target="_blank"><i class="fas fa-graduation-cap"></i>&nbsp;Enroll Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section id="home">
+    <div class="hero-grid"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-dot"></div>
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-badge"><i class="fas fa-circle"></i>Trusted Learning Centre</div>
+        <h1 class="hero-title">Building <em>Futures</em><br>Through Education</h1>
+        <p class="hero-sub">Expert guidance, personalised attention, and a strong foundation for every student to excel
+          academically and beyond.</p>
+        <div class="hero-btns">
+          <a href="https://wa.me/9989831499?text=Hello%2C%20I%20want%20to%20Join%20your%20Tuition%20Center"
+            class="btn-gold" target="_blank">Enroll Now <i class="fas fa-arrow-right"></i></a>
+          <a href="#courses" class="btn-ghost"><i class="fas fa-book-open"></i> Explore Courses</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hstat-num">100<span style="font-size:1.4rem;color:var(--gold-lt)">+</span></div>
+            <div class="hstat-lbl">Students Taught</div>
+          </div>
+          <div>
+            <div class="hstat-num">5<span style="font-size:1.4rem;color:var(--gold-lt)">+</span></div>
+            <div class="hstat-lbl">Years Experience</div>
+          </div>
+          <div>
+            <div class="hstat-num">98<span style="font-size:1.4rem;color:var(--gold-lt)">%</span></div>
+            <div class="hstat-lbl">Success Rate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue"><span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about" class="section-pad">
+    <div class="container">
+      <div class="about-grid">
+        <div class="img-wrap" data-reveal="left">
+          <div class="img-box">
+            <img
+              src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+              alt="Students" />
+            <div class="img-overlay"></div>
+          </div>
+          <div class="img-badge"><strong>5+</strong><span>Years of Excellence</span></div>
+        </div>
+        <div data-reveal="right">
+          <span class="s-label">Who We Are</span>
+          <h2 class="s-title">A Legacy of <em>Academic Excellence</em></h2>
+          <div class="s-line"></div>
+          <p class="s-desc" style="margin-top:18px">At <strong>Smart Learn Center</strong>, we believe every student is
+            capable of greatness. We provide comprehensive coaching designed to build strong fundamentals, enhance
+            conceptual understanding, and ensure outstanding academic results — all in a nurturing, focused environment.
+          </p>
+          <div class="features-list">
+            <div class="f-card" data-reveal data-d="1">
+              <div class="f-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+              <div>
+                <h4>Experienced Educators</h4>
+                <p>Learn from highly qualified teachers with years of proven excellence and subject mastery.</p>
+              </div>
+            </div>
+            <div class="f-card" data-reveal data-d="2">
+              <div class="f-icon"><i class="fas fa-user-graduate"></i></div>
+              <div>
+                <h4>Personal Attention</h4>
+                <p>Small batch sizes guarantee individual focus, tailored feedback, and regular doubt-clearing sessions.
+                </p>
+              </div>
+            </div>
+            <div class="f-card" data-reveal data-d="3">
+              <div class="f-icon"><i class="fas fa-wallet"></i></div>
+              <div>
+                <h4>Affordable Excellence</h4>
+                <p>Premium quality education with fee structures that are accessible to every family in the community.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATS ========== -->
+  <section id="stats">
+    <div class="container">
+      <div class="stats-row">
+        <div class="stat-bl" data-reveal data-d="1">
+          <div class="num"><span class="counter" data-target="100">0</span>+</div>
+          <div class="lbl">Students Trained</div>
+        </div>
+        <div class="stat-bl" data-reveal data-d="2">
+          <div class="num"><span class="counter" data-target="5">0</span>+</div>
+          <div class="lbl">Years Experience</div>
+        </div>
+        <div class="stat-bl" data-reveal data-d="3">
+          <div class="num"><span class="counter" data-target="98">0</span>%</div>
+          <div class="lbl">Pass Rate</div>
+        </div>
+        <div class="stat-bl" data-reveal data-d="4">
+          <div class="num"><span class="counter" data-target="6">0</span></div>
+          <div class="lbl">Courses Offered</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== COURSES ========== -->
+  <section id="courses" class="section-pad">
+    <div class="container">
+      <div class="courses-header">
+        <div data-reveal>
+          <span class="s-label">What We Offer</span>
+          <h2 class="s-title">Our <em>Courses</em></h2>
+          <div class="s-line"></div>
+        </div>
+        <p class="s-desc" style="max-width:330px" data-reveal="right">Structured programmes for every stage of a
+          student's academic journey — from foundations to competitive exams.</p>
+      </div>
+      <div class="c-grid">
+        <div class="c-card" data-reveal data-d="1">
+          <span class="c-num">01</span>
+          <div class="c-icon"><i class="fas fa-book-open"></i></div>
+          <h3>6th to 10th Class</h3>
+          <p>Comprehensive coaching for State &amp; CBSE boards covering all core subjects with concept clarity and exam
+            preparation.</p>
+          <span class="c-tag"><i class="fas fa-circle"></i> All Boards</span>
+        </div>
+        <div class="c-card" data-reveal data-d="2">
+          <span class="c-num">02</span>
+          <div class="c-icon"><i class="fas fa-atom"></i></div>
+          <h3>Inter MPC, MEC &amp; CEC</h3>
+          <p>Specialised tutoring for Intermediate students to master their stream and achieve top scores in board
+            exams.</p>
+          <span class="c-tag"><i class="fas fa-circle"></i> State Board</span>
+        </div>
+        <div class="c-card featured" data-reveal>
+          <div>
+            <span class="c-num">03</span>
+            <div class="c-icon"><i class="fas fa-rocket"></i></div>
+            <h3>IIT Foundation Programme</h3>
+            <p>Building a robust mathematical and scientific foundation for students aspiring to crack JEE, NEET and
+              other competitive entrance exams in the future.</p>
+            <span class="c-tag"><i class="fas fa-circle"></i> Competitive Exams</span>
+            <a href="https://wa.me/9989831499?text=I+want+to+know+about+IIT+Foundation" target="_blank"
+              class="feat-link">Learn more <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px;align-items:center;">
+            <div class="c-icon" style="width:78px;height:78px;border-radius:20px;font-size:1.85rem;"><i
+                class="fas fa-trophy"></i></div>
+          </div>
+        </div>
+        <div class="c-card" data-reveal data-d="3">
+          <span class="c-num">04</span>
+          <div class="c-icon"><i class="fas fa-language"></i></div>
+          <h3>Spoken English &amp; Hindi</h3>
+          <p>Interactive language coaching to improve fluency, vocabulary, and confidence in everyday communication.</p>
+          <span class="c-tag"><i class="fas fa-circle"></i> Communication</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section id="testimonials" class="section-pad">
+    <div class="container">
+      <div class="tc" data-reveal>
+        <span class="s-label">Success Stories</span>
+        <h2 class="s-title">What Our <em>Students Say</em></h2>
+        <div class="s-line"></div>
+      </div>
+      <div class="t-grid">
+        <div class="t-card" data-reveal data-d="1">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-text">"The teachers here are incredibly patient and dedicated. My son's marks improved from 60% to
+            89% in just one semester. Highly recommended to every parent."</p>
+          <div class="t-author">
+            <div class="t-av">R</div>
+            <div>
+              <div class="t-name">Ramesh Babu</div>
+              <div class="t-role">Parent — Class 9 Student</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card" data-reveal data-d="2">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-text">"The personal attention each student receives is remarkable. My doubts were always cleared
+            before exams and the concept explanations are unique and very effective."</p>
+          <div class="t-author">
+            <div class="t-av">P</div>
+            <div>
+              <div class="t-name">Priya Lakshmi</div>
+              <div class="t-role">Intermediate MPC Student</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card" data-reveal data-d="3">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-text">"Smart Learn Center completely transformed my approach to studies. The IIT Foundation
+            programme gave me the competitive edge I needed. Forever grateful!"</p>
+          <div class="t-author">
+            <div class="t-av">A</div>
+            <div>
+              <div class="t-name">Akash Reddy</div>
+              <div class="t-role">IIT Foundation Programme</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact" class="section-pad">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="c-info" data-reveal="left">
+          <span class="s-label">Get In Touch</span>
+          <h2 class="s-title">Let's Start Your <em>Journey</em></h2>
+          <div class="s-line"></div>
+          <p class="s-desc">Have questions about admissions or course details? We're always happy to help you find the
+            right path for your academic success.</p>
+          <div class="c-items">
+            <div class="c-item" data-reveal data-d="1">
+              <div class="c-item-icon"><i class="fas fa-phone-alt"></i></div>
+              <div>
+                <div class="c-item-lbl">Call Us</div>
+                <div class="c-item-val"><a href="tel:+919876543210">+91 9876543210</a></div>
+              </div>
+            </div>
+            <div class="c-item" data-reveal data-d="2">
+              <div class="c-item-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <div class="c-item-lbl">Email Us</div>
+                <div class="c-item-val"><a href="mailto:smartlearncenter@gmail.com">smartlearncenter@gmail.com</a></div>
+              </div>
+            </div>
+            <div class="c-item" data-reveal data-d="3">
+              <div class="c-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div>
+                <div class="c-item-lbl">Visit Us</div>
+                <div class="c-item-val">JCQM+WM9, Navodaya Colony,<br>Korlagunta, Tirupati, AP 517501</div>
+              </div>
+            </div>
+            <div class="c-item" data-reveal data-d="4">
+              <div class="c-item-icon"><i class="fas fa-clock"></i></div>
+              <div>
+                <div class="c-item-lbl">Timings</div>
+                <div class="c-item-val">Mon–Sat: 6:00 AM – 9:00 PM<br>Sunday: By Appointment</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="eq-panel" data-reveal="right">
+          <h3>Send an Enquiry</h3>
+          <p class="eq-sub">Fill in your details and we'll get back to you within 24 hours.</p>
+          <form id="eqForm" onsubmit="handleSubmit(event)">
+            <div class="form-row2">
+              <div class="form-f"><label>Student Name</label><input type="text" placeholder="Full name" required />
+              </div>
+              <div class="form-f"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210" required />
+              </div>
+            </div>
+            <div class="form-f"><label>Email Address</label><input type="email" placeholder="you@example.com" /></div>
+            <div class="form-f">
+              <label>Course of Interest</label>
+              <select required>
+                <option value="" disabled selected>Select a course…</option>
+                <option>6th to 10th Class (State/CBSE)</option>
+                <option>Intermediate MPC</option>
+                <option>Intermediate MEC / CEC</option>
+                <option>IIT Foundation Programme</option>
+                <option>Spoken English &amp; Hindi</option>
+                <option>Other / Not Sure</option>
+              </select>
+            </div>
+            <div class="form-f"><label>Message (Optional)</label><textarea
+                placeholder="Any specific questions or requirements…"></textarea></div>
+            <button type="submit" class="btn-sub">Send Enquiry <i class="fas fa-paper-plane"></i></button>
+          </form>
+          <a href="https://wa.me/9989831499?text=Hello%2C%20I%20want%20to%20know%20about%20admissions%20at%20Smart%20Learn%20Center."
+            target="_blank" class="wa-bar">
+            <i class="fab fa-whatsapp"></i>
+            <div class="wa-bar-txt"><strong>Prefer WhatsApp? Chat instantly</strong><small>Typical reply in under 15
+                minutes</small></div>
+            <i class="fas fa-chevron-right wa-bar-arr"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MAP ========== -->
+  <section id="map">
+    <iframe
+      src="https://maps.google.com/maps?q=JCQM%2BWM9%2C%20Navodaya%20Colony%2C%20Korlagunta%2C%20Tirupati%2C%20Andhra%20Pradesh%20517501&t=&z=15&ie=UTF8&iwloc=&output=embed"
+      title="Smart Learn Center" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="map-pin">
+      <i class="fas fa-map-pin"></i>
+      <div><strong>Smart Learn Center</strong><small>Korlagunta, Tirupati</small></div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container">
+      <div class="f-grid">
+        <div>
+          <div class="f-logo">Smart <span>Learn</span></div>
+          <p class="f-desc">Empowering students across Tirupati with quality education, personalised coaching, and
+            unwavering dedication to academic excellence for over a decade.</p>
+          <div class="f-socials">
+            <!-- <a href="#" class="soc" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a> -->
+            <a href="https://wa.me/9989831499" target="_blank" class="soc" aria-label="WhatsApp"><i
+                class="fab fa-whatsapp"></i></a>
+            <!-- <a href="#" class="soc" aria-label="Instagram"><i class="fab fa-instagram"></i></a> -->
+            <!-- <a href="#" class="soc" aria-label="YouTube"><i class="fab fa-youtube"></i></a> -->
+          </div>
+        </div>
+        <div>
+          <div class="f-heading">Quick Links</div>
+          <ul class="f-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#testimonials">Student Reviews</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="f-heading">Contact</div>
+          <ul class="f-contacts">
+            <li><i class="fas fa-phone-alt"></i>+91 9876543210</li>
+            <li><i class="fas fa-envelope"></i>smartlearncenter@gmail.com</li>
+            <li><i class="fas fa-map-marker-alt"></i>Navodaya Colony, Korlagunta, Tirupati, AP 517501</li>
+          </ul>
+        </div>
+      </div>
+      <div class="f-bottom">
+        <p>&copy; 2026 Smart Learn Center. All Rights Reserved.</p>
+        <a href="https://wa.me/9989831499" target="_blank">Enquire via WhatsApp →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/9989831499?text=Hello%2C%20I%20want%20to%20know%20about%20admissions%20at%20Smart%20Learn%20Center."
+    target="_blank" class="wa-float" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script>
+    /* PRELOADER */
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('preloader').classList.add('hidden'), 2400);
+    });
+
+    /* CUSTOM CURSOR */
+    const cur = document.getElementById('cursor');
+    const cring = document.getElementById('cring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx + 'px'; cur.style.top = my + 'px'; });
+    (function tick() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; cring.style.left = rx + 'px'; cring.style.top = ry + 'px'; requestAnimationFrame(tick); })();
+    document.querySelectorAll('a,button,.c-card,.t-card').forEach(el => {
+      el.addEventListener('mouseenter', () => cring.style.transform = 'translate(-50%,-50%) scale(1.7)');
+      el.addEventListener('mouseleave', () => cring.style.transform = 'translate(-50%,-50%) scale(1)');
+    });
+
+    /* HEADER */
+    const hdr = document.getElementById('hdr');
+    const btt = document.getElementById('btt');
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('scrolled', scrollY > 55);
+      btt.classList.toggle('show', scrollY > 400);
+    });
+    btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* MOBILE MENU */
+    const tog = document.getElementById('mToggle');
+    const nl = document.getElementById('nLinks');
+    tog.addEventListener('click', () => {
+      tog.classList.toggle('active');
+      nl.classList.toggle('active');
+      document.body.style.overflow = nl.classList.contains('active') ? 'hidden' : '';
+    });
+    nl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      tog.classList.remove('active'); nl.classList.remove('active'); document.body.style.overflow = '';
+    }));
+
+    /* SCROLL REVEAL */
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+    }, { threshold: 0.11 });
+    document.querySelectorAll('[data-reveal]').forEach(el => obs.observe(el));
+
+    /* COUNTERS */
+    const cObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target, target = +el.dataset.target, step = target / 112;
+        let n = 0;
+        const t = setInterval(() => { n = Math.min(n + step, target); el.textContent = Math.floor(n); if (n >= target) clearInterval(t); }, 16);
+        cObs.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.counter').forEach(c => cObs.observe(c));
+
+    /* FORM — send details to WhatsApp */
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('.btn-sub');
+
+      const name = form.querySelector('input[type="text"]').value.trim();
+      const phone = form.querySelector('input[type="tel"]').value.trim();
+      const email = form.querySelector('input[type="email"]').value.trim();
+      const course = form.querySelector('select').value;
+      const message = form.querySelector('textarea').value.trim();
+
+      const text =
+        `📚 *New Enquiry — Smart Learn Center*\n\n` +
+        `👤 *Name:* ${name}\n` +
+        `📞 *Phone:* ${phone}\n` +
+        (email ? `📧 *Email:* ${email}\n` : '') +
+        `📖 *Course:* ${course}\n` +
+        (message ? `💬 *Message:* ${message}\n` : '');
+
+      const waURL = `https://wa.me/9989831499?text=${encodeURIComponent(text)}`;
+
+      /* Button feedback */
+      const orig = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-check"></i> Redirecting to WhatsApp…';
+      btn.style.background = '#25d366';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        window.open(waURL, '_blank');
+        btn.innerHTML = orig;
+        btn.style.background = '';
+        btn.disabled = false;
+        form.reset();
+      }, 800);
+    }
+
+    /* SMOOTH SCROLL with header offset */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const tgt = document.querySelector(a.getAttribute('href'));
+        if (!tgt) return;
+        e.preventDefault();
+        window.scrollTo({ top: tgt.offsetTop - 68, behavior: 'smooth' });
+      });
+    });
+
+    /* ACTIVE NAV */
+    const secs = document.querySelectorAll('section[id]');
+    const nAs = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+    window.addEventListener('scroll', () => {
+      let cur = '';
+      secs.forEach(s => { if (scrollY >= s.offsetTop - 130) cur = s.id; });
+      nAs.forEach(a => { a.style.color = ''; if (a.getAttribute('href') === '#' + cur) a.style.color = 'var(--gold)'; });
+    });
+  </script>
+</body>
+
+</html>
